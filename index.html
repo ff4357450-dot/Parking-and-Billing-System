@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart - College Parking Management System</title>
+    <link rel="stylesheet" href="style1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+</head>
+<body class="role-student">
+    <div class="theme-toggle-btn" id="theme-btn" style="display: none;">
+        <i class='bx bx-moon'></i>
+    </div>
+
+    <!-- Login Area -->
+    <div id="login-container" class="view-container active">
+        <div class="login-card">
+            <div class="logo-area">
+                <div class="logo-icon">P</div>
+                <h1>ParkSmart</h1>
+            </div>
+            <p class="subtitle">College Parking Management System</p>
+            
+            <div class="tabs">
+                <div class="tab" id="tab-credentials" onclick="switchLoginTab('credentials')">Student Log</div>
+                <div class="tab active" id="tab-qr" onclick="switchLoginTab('qr')">QR Login</div>
+                <div class="tab" id="tab-admin" onclick="switchLoginTab('admin')">Admin</div>
+            </div>
+
+            <!-- QR Tab -->
+            <div class="tab-content" id="qr-content">
+                <p class="waiting-text" style="margin-bottom: 20px; color: var(--text-main); font-weight: 500;">Scan your Student ID card</p>
+                <div class="qr-scanner">
+                    <div class="qr-box">
+                        <i class='bx bx-qr' ></i>
+                        <div class="scan-line"></div>
+                    </div>
+                </div>
+                <p class="waiting-text mt-4">Waiting for scan...</p>
+                <button class="link-btn mt-4" onclick="simulateLogin('student')">Simulate Scan</button>
+            </div>
+            
+            <!-- Credentials Tab -->
+            <div class="tab-content hidden" id="credentials-content">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" placeholder="Enter ID">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter Password">
+                </div>
+                <button class="primary-btn full-width mt-4" onclick="simulateLogin('student')">Login as Student</button>
+            </div>
+
+            <!-- Admin Tab -->
+            <div class="tab-content hidden" id="admin-content">
+                <div class="form-group">
+                    <label>Admin Username</label>
+                    <input type="text" placeholder="Enter Admin Username" value="admin">
+                </div>
+                <div class="form-group">
+                    <label>Admin Password</label>
+                    <input type="password" placeholder="Enter Password" value="admin">
+                </div>
+                <button class="primary-btn full-width mt-4" onclick="simulateLogin('admin')">Login as Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Area -->
+    <div id="dashboard-container" class="view-container hidden">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">P</div>
+                <h2>ParkSmart</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item" data-target="dashboard-view">
+                    <i class='bx bxs-dashboard'></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="profile-view">
+                    <i class='bx bxs-id-card'></i> Profile System
+                </a>
+                <a href="#" class="nav-item" data-target="billing-view">
+                    <i class='bx bxs-file-blank'></i> Monthly Billing
+                </a>
+                <a href="#" class="nav-item admin-only active" data-target="slot-view">
+                    <i class='bx bx-list-ul' ></i> Slot Management
+                </a>
+                <a href="#" class="nav-item admin-only" data-target="user-management-view">
+                    <i class='bx bxs-group'></i> User Management
+                </a>
+            </nav>
+            
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-item text-danger" onclick="logout()">
+                    <i class='bx bx-log-out-circle'></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="header-right">
+                    <i class='bx bx-moon theme-toggle-icon' id="header-theme-btn"></i>
+                    <span class="user-greeting" id="top-user-greeting">Welcome, User</span>
+                    <div class="user-avatar">
+                        <i class='bx bxs-user'></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="page-view hidden">
+                    <div class="stats-grid admin-only-flex">
+                        <div class="stat-card blue">
+                            <div class="stat-info">
+                                <span class="stat-label">TOTAL SLOTS</span>
+                                <h3 class="stat-value">150</h3>
+                            </div>
+                            <div class="stat-icon"><i class='bx bxs-car'></i></div>
+                        </div>
+                        <div class="stat-card green border-left">
+                            <div class="stat-info">
+                                <span class="stat-label">AVAILABLE</span>
+                                <h3 class="stat-value">85</h3>
+                            </div>
+                            <div class="stat-icon green-icon"><i class='bx bx-check-circle'></i></div>
+                        </div>
+                        <div class="stat-card red border-left">
+                            <div class="stat-info">
+                                <span class="stat-label">OCCUPIED</span>
+                                <h3 class="stat-value">65</h3>
+                            </div>
+                            <div class="stat-icon red-icon"><i class='bx bxs-car'></i></div>
+                        </div>
+                        <div class="stat-card yellow border-left">
+                            <div class="stat-info">
+                                <span class="stat-label">MENS REVENUE</span>
+                                <h3 class="stat-value">₹150</h3>
+                            </div>
+                            <div class="stat-icon yellow-icon"><i class='bx bx-rupee' ></i></div>
+                        </div>
+                    </div>
+                    
+                    <div class="student-only-block" style="display: none; background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 30px;">
+                        <h3 style="margin-bottom: 10px;">My Parking Status</h3>
+                        <p style="color: var(--success-color); font-weight: 600; font-size: 1.2rem;"><i class='bx bx-check-circle'></i> Active Subscription</p>
+                        <p style="color: var(--text-muted); margin-top: 10px;">Slot: <strong>A-01</strong> &nbsp; | &nbsp; Vehicle: <strong>MH-12-AB-1234</strong></p>
+                    </div>
+
+                    <div class="activity-section admin-only">
+                        <h4>Recent Parking Activity</h4>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon green"><i class='bx bx-right-arrow-alt'></i></div>
+                                <div class="activity-details">
+                                    <p class="activity-title">Slot Allocated</p>
+                                    <p class="activity-subtitle">STU-2023-088</p>
+                                </div>
+                                <div class="activity-time">Today, 10:00 AM</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon green"><i class='bx bx-right-arrow-alt'></i></div>
+                                <div class="activity-details">
+                                    <p class="activity-title">Payment Received</p>
+                                    <p class="activity-subtitle">STU-2023-045</p>
+                                </div>
+                                <div class="activity-time">Today, 09:30 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile System View -->
+                <div id="profile-view" class="page-view hidden">
+                    <div class="profile-card">
+                        <div class="profile-header-info">
+                            <div class="large-avatar">
+                                <i class='bx bxs-graduation'></i>
+                            </div>
+                            <div class="profile-name-area">
+                                <h3>Student User</h3>
+                                <p class="student-name" id="display-student-name">RAJNEESH</p>
+                                <span class="badge status-active">Active Student</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-details-grid">
+                            <div class="detail-item">
+                                <label>Department / Course</label>
+                                <p id="display-student-course">B.Tech Computer Science</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Mobile Number</label>
+                                <p>+91 98765 43210</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Vehicle Registration Number</label>
+                                <p id="display-student-vehicle">MH-12-AB-1234</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Vehicle Type</label>
+                                <p>4-Wheeler Car</p>
+                            </div>
+                            <div class="detail-item full-width-grid">
+                                <label>Registered On</label>
+                                <p>12 Aug 2023</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Students can request an update, admins can force it -->
+                        <div class="profile-actions student-only-inline-block">
+                            <a href="#" class="update-link">Request Profile Update</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Billing View -->
+                <div id="billing-view" class="page-view hidden">
+                    <div class="billing-grid">
+                        <div class="billing-card main-bill">
+                            <h3>Current Month Bill</h3>
+                            <div class="bill-amount">
+                                <h2>₹50.00</h2>
+                                <span class="badge pending">Pending</span>
+                            </div>
+                            <p class="bill-desc">Monthly College Parking Subscription<br>for Current Month</p>
+                            <button class="primary-btn pay-btn"><i class='bx bx-credit-card' ></i> Pay Bill Now</button>
+                            <a href="#" class="download-link"><i class='bx bx-download'></i> Download Invoice</a>
+                        </div>
+                        <div class="billing-history">
+                            <h4>Payment History</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date Paid</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Last Month</td>
+                                        <td>₹50.00</td>
+                                        <td><span class="badge active-badge">Paid</span></td>
+                                        <td>02 Sep 2023</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Two Months Ago</td>
+                                        <td>₹50.00</td>
+                                        <td><span class="badge active-badge">Paid</span></td>
+                                        <td>05 Aug 2023</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slot Management View (Admin Only) -->
+                <div id="slot-view" class="page-view admin-only">
+                    <div class="slot-header-actions">
+                        <div class="slot-titles">
+                            <h3>Parking Slot Allocation</h3>
+                            <p>Manage active student parking permits and spaces</p>
+                        </div>
+                        <div class="slot-actions admin-only">
+                            <div class="search-box">
+                                <i class='bx bx-search'></i>
+                                <input type="text" placeholder="Search ID or Vehicle...">
+                            </div>
+                            <button class="primary-btn" onclick="openSlotModal('New')"><i class='bx bx-plus'></i> Allot New Slot</button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Slot ID</th>
+                                    <th>Student ID</th>
+                                    <th>Vehicle Number</th>
+                                    <th>Status</th>
+                                    <th class="admin-only">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">A-01</td>
+                                    <td>STU-2023-001</td>
+                                    <td>MH-12-AB-1234</td>
+                                    <td><span class="badge active-badge">Active</span></td>
+                                    <td class="admin-only">
+                                        <div style="display: flex; gap: 10px;">
+                                            <button class="action-btn text-primary" onclick="openSlotModal('A-01')"><i class='bx bx-edit-alt'></i> Edit</button>
+                                            <button class="action-btn text-danger"><i class='bx bx-trash'></i> Release</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">A-02</td>
+                                    <td>STU-2023-042</td>
+                                    <td>DL-01-XY-9876</td>
+                                    <td><span class="badge active-badge">Active</span></td>
+                                    <td class="admin-only">
+                                        <div style="display: flex; gap: 10px;">
+                                            <button class="action-btn text-primary" onclick="openSlotModal('A-02')"><i class='bx bx-edit-alt'></i> Edit</button>
+                                            <button class="action-btn text-danger"><i class='bx bx-trash'></i> Release</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">B-15</td>
+                                    <td>STU-2023-088</td>
+                                    <td>KA-05-DF-5678</td>
+                                    <td><span class="badge active-badge">Active</span></td>
+                                    <td class="admin-only">
+                                        <div style="display: flex; gap: 10px;">
+                                            <button class="action-btn text-primary" onclick="openSlotModal('B-15')"><i class='bx bx-edit-alt'></i> Edit</button>
+                                            <button class="action-btn text-danger"><i class='bx bx-trash'></i> Release</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- User Management View (Admin Only) -->
+                <div id="user-management-view" class="page-view hidden admin-only">
+                    <div class="slot-header-actions">
+                        <div class="slot-titles">
+                            <h3>Student User Management</h3>
+                            <p>Edit student details, search profiles, managing permissions</p>
+                        </div>
+                        <div class="slot-actions">
+                            <div class="search-box">
+                                <i class='bx bx-search'></i>
+                                <input type="text" placeholder="Search by name or ID...">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium">STU-2023-001</td>
+                                    <td>RAJNEESH</td>
+                                    <td>B.Tech Computer Science</td>
+                                    <td><span class="badge active-badge">Enrolled</span></td>
+                                    <td>
+                                        <button class="action-btn text-primary" onclick="openUserModal('RAJNEESH', 'B.Tech Computer Science')"><i class='bx bx-edit-alt'></i> Edit Profile</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium">STU-2023-042</td>
+                                    <td>Aryan Kumar</td>
+                                    <td>Mechanical Eng.</td>
+                                    <td><span class="badge active-badge">Enrolled</span></td>
+                                    <td>
+                                        <button class="action-btn text-primary" onclick="openUserModal('Aryan Kumar', 'Mechanical Eng.')"><i class='bx bx-edit-alt'></i> Edit Profile</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals for Admin Editing -->
+    <div class="modal-overlay hidden" id="edit-user-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Student Profile</h3>
+                <i class='bx bx-x close-modal' onclick="closeModal('edit-user-modal')"></i>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Assigned Name</label>
+                    <input type="text" id="edit-user-name" value="RAJNEESH">
+                </div>
+                <div class="form-group">
+                    <label>Course / Department</label>
+                    <input type="text" id="edit-user-course" value="B.Tech Computer Science">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Registration</label>
+                    <input type="text" id="edit-user-vehicle" value="MH-12-AB-1234">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" onclick="closeModal('edit-user-modal')">Cancel</button>
+                <button class="primary-btn" onclick="saveUserEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="edit-slot-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Slot Details</h3>
+                <i class='bx bx-x close-modal' onclick="closeModal('edit-slot-modal')"></i>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Slot ID</label>
+                    <input type="text" id="edit-slot-id" value="A-01" readonly style="background: var(--bg-color)">
+                </div>
+                <div class="form-group">
+                    <label>Assign to Student ID</label>
+                    <input type="text" value="STU-2023-001">
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Number</label>
+                    <input type="text" value="MH-12-AB-1234">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" onclick="closeModal('edit-slot-modal')">Cancel</button>
+                <button class="primary-btn" onclick="saveSlotEdit()">Update Slot</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>
